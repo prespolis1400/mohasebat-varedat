@@ -10,12 +10,12 @@
       });
     }
   </script>
-  
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-  <title>گمرک‌یار | محاسبه‌گر جامع بهای تمام‌شده واردات</title>
-  
-  <!-- فونت وزیرمتن و آیکون‌های متریال -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>گمرک‌یار | محاسبه‌گر جامع بهای تمام‌شده واردات (نسخه ۳D)</title>
+
+  <!-- فونت وزیرمتن -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -23,75 +23,77 @@
 
   <style>
     /* ============================================================
-       §1 — MODERN GRAPHICAL DESIGN TOKENS (Light / Dark)
+       §1 — 3D GLASS & CLAY DESIGN TOKENS (Light / Dark)
        ============================================================ */
     :root {
-      --bg-base:            #eef2f9;
-      --bg-surface:         rgba(255, 255, 255, 0.92);
+      --bg-base:            #e8eef8;
+      --bg-surface:         rgba(255, 255, 255, 0.88);
       --bg-surface-solid:   #ffffff;
-      --bg-surface-variant: #f8fafc;
-      --bg-glass:           rgba(255, 255, 255, 0.78);
+      --bg-surface-variant: #f4f7fc;
+      --bg-glass:           rgba(255, 255, 255, 0.72);
       --primary:            #2563eb;
       --primary-variant:    #1d4ed8;
-      --primary-soft:       rgba(37, 99, 235, 0.10);
-      --primary-glow:       rgba(37, 99, 235, 0.25);
+      --primary-soft:       rgba(37, 99, 235, 0.11);
+      --primary-glow:       rgba(37, 99, 235, 0.28);
       --success:            #059669;
       --success-hover:      #047857;
-      --success-soft:       rgba(5, 150, 105, 0.10);
+      --success-soft:       rgba(5, 150, 105, 0.11);
       --danger:             #ef4444;
-      --danger-soft:        rgba(239, 68, 68, 0.10);
+      --danger-soft:        rgba(239, 68, 68, 0.11);
       --amber:              #d97706;
       --purple:             #7c3aed;
       --text-main:          #0f172a;
       --text-muted:         #64748b;
-      --border:             rgba(203, 213, 225, 0.85);
-      --border-focus:       #60a5fa;
-      --shadow-sm:          0 4px 12px -2px rgba(15, 23, 42, 0.06);
-      --shadow:             0 16px 40px -12px rgba(15, 23, 42, 0.10);
-      --kpi-bg:             linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #4f46e5 100%);
+      --border:             rgba(203, 213, 225, 0.78);
+      --border-highlight:   rgba(255, 255, 255, 0.92);
+      --shadow-sm:          0 6px 14px -4px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+      --shadow-3d:          0 22px 45px -16px rgba(15, 23, 42, 0.14), 0 4px 0 rgba(148, 163, 184, 0.18), inset 0 1px 0 rgba(255,255,255,0.95);
+      --shadow-input:       inset 0 2px 5px rgba(15, 23, 42, 0.045), 0 1px 0 rgba(255,255,255,0.9);
+      --kpi-bg:             linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #4f46e5 100%);
       --kpi-text:           #ffffff;
-      --box042-bg:          rgba(240, 253, 244, 0.85);
-      --dot-color:          rgba(148, 163, 184, 0.22);
-      --radius-xl:          24px;
-      --radius-lg:          18px;
+      --box042-bg:          rgba(240, 253, 244, 0.88);
+      --dot-color:          rgba(100, 116, 139, 0.16);
+      --radius-xl:          26px;
+      --radius-lg:          20px;
       --radius-md:          14px;
-      --radius-sm:          10px;
+      --radius-sm:          11px;
       --radius-pill:        50px;
-      --transition:         0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition:         0.25s cubic-bezier(0.22, 1, 0.36, 1);
       --font-stack:         'Vazirmatn', system-ui, -apple-system, sans-serif;
     }
 
     [data-theme="dark"] {
-      --bg-base:            #070b14;
-      --bg-surface:         rgba(17, 24, 39, 0.88);
-      --bg-surface-solid:   #111827;
-      --bg-surface-variant: #1a2234;
-      --bg-glass:           rgba(17, 24, 39, 0.78);
+      --bg-base:            #060a14;
+      --bg-surface:         rgba(15, 23, 42, 0.84);
+      --bg-surface-solid:   #0f172a;
+      --bg-surface-variant: #162033;
+      --bg-glass:           rgba(15, 23, 42, 0.72);
       --primary:            #38bdf8;
       --primary-variant:    #0284c7;
-      --primary-soft:       rgba(56, 189, 248, 0.14);
-      --primary-glow:       rgba(56, 189, 248, 0.25);
+      --primary-soft:       rgba(56, 189, 248, 0.15);
+      --primary-glow:       rgba(56, 189, 248, 0.30);
       --success:            #10b981;
       --success-hover:      #059669;
-      --success-soft:       rgba(16, 185, 129, 0.14);
+      --success-soft:       rgba(16, 185, 129, 0.15);
       --danger:             #f87171;
-      --danger-soft:        rgba(248, 113, 113, 0.14);
+      --danger-soft:        rgba(248, 113, 113, 0.15);
       --amber:              #fbbf24;
       --purple:             #a78bfa;
       --text-main:          #f8fafc;
       --text-muted:         #94a3b8;
-      --border:             rgba(51, 65, 85, 0.85);
-      --border-focus:       #38bdf8;
-      --shadow-sm:          0 4px 12px rgba(0, 0, 0, 0.35);
-      --shadow:             0 18px 44px rgba(0, 0, 0, 0.55);
+      --border:             rgba(51, 65, 85, 0.8);
+      --border-highlight:   rgba(148, 163, 184, 0.16);
+      --shadow-sm:          0 6px 14px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255,255,255,0.06);
+      --shadow-3d:          0 24px 50px rgba(0, 0, 0, 0.58), 0 4px 0 rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255,255,255,0.08);
+      --shadow-input:       inset 0 2px 6px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255,255,255,0.04);
       --kpi-bg:             linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #0284c7 100%);
       --kpi-text:           #ffffff;
-      --box042-bg:          rgba(16, 185, 129, 0.08);
-      --dot-color:          rgba(56, 189, 248, 0.08);
+      --box042-bg:          rgba(16, 185, 129, 0.09);
+      --dot-color:          rgba(56, 189, 248, 0.10);
     }
 
     /* ============================================================
-       §2 — RESET & ANIMATED GRAPHICAL BACKGROUND
+       §2 — RESET, MOBILE SAFETY & 3D AMBIENT BACKGROUND
        ============================================================ */
     *, *::before, *::after {
       margin: 0; padding: 0; box-sizing: border-box;
@@ -99,31 +101,116 @@
       font-family: var(--font-stack);
     }
 
+    html {
+      width: 100%;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.14) 0%, transparent 38%),
-        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.12) 0%, transparent 36%),
-        radial-gradient(circle at 50% 90%, rgba(124, 58, 237, 0.10) 0%, transparent 45%),
-        radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 88% 16%, rgba(16, 185, 129, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(124, 58, 237, 0.12) 0%, transparent 46%),
+        radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
       background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
       background-attachment: fixed;
       color: var(--text-main);
       display: flex;
       justify-content: center;
-      padding: 22px 14px 48px;
-      min-height: 100vh;
+      padding: 20px 14px 48px;
       transition: background-color var(--transition), color var(--transition);
-      overflow-x: hidden;
+      overflow-x: clip;
+      position: relative;
+    }
+
+    /* اشکال سه‌بعدی معلق پس‌زمینه (بدون ایجاد اسکرول افقی) */
+    .bg-3d-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      perspective: 1000px;
+    }
+    .orb-3d {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(0.5px);
+      opacity: 0.55;
+      will-change: transform;
+    }
+    .orb-3d--1 {
+      width: 240px; height: 240px;
+      top: -70px; right: -60px;
+      background: radial-gradient(circle at 30% 30%, rgba(96, 165, 250, 0.55), rgba(37, 99, 235, 0.08) 70%);
+      animation: floatOrb1 14s ease-in-out infinite;
+    }
+    .orb-3d--2 {
+      width: 200px; height: 200px;
+      bottom: 8%; left: -70px;
+      background: radial-gradient(circle at 35% 30%, rgba(52, 211, 153, 0.45), rgba(5, 150, 105, 0.06) 70%);
+      animation: floatOrb2 16s ease-in-out infinite;
+    }
+    .orb-3d--3 {
+      width: 140px; height: 140px;
+      top: 42%; right: 6%;
+      background: radial-gradient(circle at 35% 35%, rgba(167, 139, 250, 0.35), rgba(124, 58, 237, 0.03) 72%);
+      animation: floatOrb3 12s ease-in-out infinite;
+    }
+    @keyframes floatOrb1 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50%      { transform: translate3d(-18px, 24px, 0) scale(1.06); }
+    }
+    @keyframes floatOrb2 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50%      { transform: translate3d(20px, -22px, 0) scale(1.08); }
+    }
+    @keyframes floatOrb3 {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50%      { transform: translate3d(-14px, -18px, 0) rotate(12deg); }
     }
 
     /* ============================================================
-       §3 — LOADING OVERLAY
+       §3 — 3D SVG ICONS SYSTEM
+       ============================================================ */
+    .icon-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.16));
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .icon-3d svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .icon-3d--lg {
+      width: 30px;
+      height: 30px;
+    }
+    .icon-3d--sm {
+      width: 18px;
+      height: 18px;
+      filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.14));
+    }
+
+    /* ============================================================
+       §4 — LOADING OVERLAY
        ============================================================ */
     .loading-overlay {
       position: fixed; inset: 0;
-      background: rgba(7, 11, 20, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(6, 10, 20, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       z-index: 99999;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
@@ -131,7 +218,7 @@
     }
     .loading-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    .neon-hud-wrapper { perspective: 800px; margin-bottom: 50px; }
+    .neon-hud-wrapper { perspective: 900px; margin-bottom: 48px; }
     .neon-hud {
       width: 120px; height: 120px; position: relative;
       transform-style: preserve-3d;
@@ -145,21 +232,21 @@
     .hud-ring-1 {
       width: 120px; height: 120px;
       border: 2px dashed #38bdf8;
-      box-shadow: 0 0 15px rgba(56, 189, 248, .4), inset 0 0 15px rgba(56, 189, 248, .4);
+      box-shadow: 0 0 18px rgba(56, 189, 248, .45), inset 0 0 16px rgba(56, 189, 248, .4);
       animation: spinCW 8s linear infinite;
     }
     .hud-ring-2 {
       width: 85px; height: 85px;
       border: 3px solid transparent;
       border-top-color: #facc15; border-right-color: #facc15; border-bottom-color: #facc15;
-      box-shadow: 0 0 10px rgba(250, 204, 21, .3), inset 0 0 10px rgba(250, 204, 21, .3);
+      box-shadow: 0 0 12px rgba(250, 204, 21, .35), inset 0 0 10px rgba(250, 204, 21, .3);
       animation: spinCCW 3s linear infinite;
     }
     .hud-ring-3 {
       width: 50px; height: 50px;
       border: 4px solid transparent;
       border-left-color: #38bdf8; border-bottom-color: #38bdf8;
-      box-shadow: 0 0 20px rgba(56, 189, 248, .6), inset 0 0 20px rgba(56, 189, 248, .6);
+      box-shadow: 0 0 22px rgba(56, 189, 248, .65), inset 0 0 20px rgba(56, 189, 248, .6);
       animation: spinCW 2.5s cubic-bezier(.68,-.55,.265,1.55) infinite;
     }
     .hud-core {
@@ -173,120 +260,169 @@
     @keyframes spinCCW   { to { transform: rotateZ(-360deg); } }
     @keyframes floatHUD  {
       0%,100% { transform: rotateX(60deg) rotateY(-10deg) translateZ(0); }
-      50%     { transform: rotateX(65deg) rotateY(-5deg)  translateZ(10px); }
+      50%     { transform: rotateX(65deg) rotateY(-5deg)  translateZ(12px); }
     }
     @keyframes pulseCore { 0% { transform: scale(.8); opacity:.7; } 100% { transform: scale(1.3); opacity:1; } }
 
     .loading-text {
-      font-size: 1rem; font-weight: 700; color: #38bdf8;
-      text-shadow: 0 0 8px rgba(56, 189, 248, .5);
+      font-size: 0.96rem; font-weight: 700; color: #38bdf8;
+      text-shadow: 0 0 10px rgba(56, 189, 248, .55);
       animation: pulseText 1.5s infinite;
+      text-align: center;
+      padding: 0 16px;
     }
-    @keyframes pulseText { 0%,100% { opacity:.5; } 50% { opacity:1; } }
+    @keyframes pulseText { 0%,100% { opacity:.55; } 50% { opacity:1; } }
 
     /* ============================================================
-       §4 — LAYOUT & GLASS HEADER
+       §5 — LAYOUT & 3D GLASS HEADER
        ============================================================ */
     .app-container {
-      width: 100%; max-width: 840px;
-      display: flex; flex-direction: column; gap: 20px;
+      width: 100%;
+      max-width: 860px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+      perspective: 1200px;
     }
 
     .app-header {
       background: var(--bg-glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-highlight);
+      border-bottom-color: var(--border);
       border-radius: var(--radius-xl);
-      padding: 12px 20px;
-      display: flex; justify-content: space-between; align-items: center;
-      box-shadow: var(--shadow-sm);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-3d);
       position: relative;
       overflow: hidden;
+      min-width: 0;
     }
     .app-header::before {
       content: '';
       position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--success), var(--purple));
-      opacity: 0.85;
+      background: linear-gradient(90deg, var(--primary), var(--success), var(--purple), var(--primary));
+      background-size: 200% 100%;
+      animation: shimmerBar 6s linear infinite;
+      opacity: 0.9;
+    }
+    @keyframes shimmerBar {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
     }
 
-    .header-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .header-group {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0;
+    }
     .app-title {
-      font-size: 1.28rem; font-weight: 900; color: var(--text-main);
-      display: flex; align-items: center; gap: 10px; margin-left: 8px;
-      letter-spacing: -0.3px;
+      font-size: 1.24rem; font-weight: 900; color: var(--text-main);
+      display: flex; align-items: center; gap: 10px; margin-left: 4px;
+      letter-spacing: -0.3px; min-width: 0;
     }
     .app-title-badge {
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      background: linear-gradient(145deg, #3b82f6 0%, #2563eb 55%, #4338ca 100%);
       color: #ffffff;
-      width: 40px; height: 40px;
-      border-radius: 13px;
+      width: 44px; height: 44px;
+      border-radius: 14px;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 16px -3px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.5), inset 0 1px 1px rgba(255,255,255,0.45), inset 0 -3px 0 rgba(0,0,0,0.2);
+      flex-shrink: 0;
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-2.5px) rotate(-1.5deg); }
     }
     [data-theme="dark"] .app-title-badge {
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      box-shadow: 0 6px 16px -3px rgba(56, 189, 248, 0.4);
+      background: linear-gradient(145deg, #38bdf8 0%, #0284c7 65%, #0369a1 100%);
+      box-shadow: 0 10px 20px -5px rgba(56, 189, 248, 0.4), inset 0 1px 1px rgba(255,255,255,0.4), inset 0 -3px 0 rgba(0,0,0,0.25);
     }
     .app-title-sub {
       font-size: 0.7rem; font-weight: 600; color: var(--text-muted);
       display: block; margin-top: -2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     .btn-header {
-      border-radius: var(--radius-md); padding: 8px 14px; cursor: pointer;
+      border-radius: var(--radius-md); padding: 8px 13px; cursor: pointer;
       display: flex; align-items: center; gap: 5px;
-      font-weight: 700; font-size: .82rem;
+      font-weight: 700; font-size: .8rem;
       transition: var(--transition); border: 1px solid transparent;
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
     }
-    .btn-header:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-    .btn-header:active { transform: scale(0.96); }
-    .btn-header--reset { background: var(--danger-soft); color: var(--danger); border-color: rgba(239, 68, 68, 0.25); }
-    .btn-header--about { background: var(--primary-soft); color: var(--primary); border-color: rgba(37, 99, 235, 0.25); }
+    .btn-header:hover { transform: translateY(-2px); }
+    .btn-header:active { transform: translateY(1px) scale(0.96); }
+    .btn-header--reset {
+      background: var(--danger-soft); color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.28);
+    }
+    .btn-header--about {
+      background: var(--primary-soft); color: var(--primary);
+      border-color: rgba(37, 99, 235, 0.28);
+    }
 
     .theme-toggle {
       background: var(--bg-surface-variant); border: 1px solid var(--border); color: var(--text-main);
       width: 42px; height: 42px; border-radius: 14px;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; transition: var(--transition); flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
     }
-    .theme-toggle:hover { border-color: var(--primary); color: var(--primary); transform: rotate(15deg) scale(1.05); }
+    .theme-toggle:hover { border-color: var(--primary); color: var(--primary); transform: rotate(15deg) scale(1.06); }
+    .theme-toggle:active { transform: scale(0.94); }
 
     /* ============================================================
-       §5 — CARDS
+       §6 — 3D CARDS (With Optional Desktop Tilt)
        ============================================================ */
     .card {
       background: var(--bg-surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-radius: var(--radius-xl);
-      border: 1px solid var(--border);
-      padding: 26px;
-      box-shadow: var(--shadow);
-      transition: var(--transition);
+      border: 1px solid var(--border-highlight);
+      border-bottom: 2px solid var(--border);
+      padding: 24px;
+      box-shadow: var(--shadow-3d);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      min-width: 0;
+      transform-style: preserve-3d;
     }
+
     .section-title {
-      font-size: 1.06rem; color: var(--text-main); margin-bottom: 20px;
+      font-size: 1.05rem; color: var(--text-main); margin-bottom: 18px;
       display: flex; align-items: center; gap: 10px; font-weight: 800;
       padding-bottom: 14px; border-bottom: 1px dashed var(--border);
+      flex-wrap: wrap;
     }
-    .section-title .title-icon {
-      background: var(--primary-soft);
-      color: var(--primary);
-      width: 34px; height: 34px;
-      border-radius: 10px;
+    .section-title .title-icon-wrap {
+      background: linear-gradient(145deg, var(--primary-soft), rgba(255,255,255,0.6));
+      border: 1px solid var(--border-highlight);
+      width: 38px; height: 38px;
+      border-radius: 12px;
       display: inline-flex; align-items: center; justify-content: center;
-      font-size: 1.2rem;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .section-title .title-icon-wrap {
+      background: linear-gradient(145deg, var(--primary-soft), rgba(15,23,42,0.7));
     }
 
     /* ============================================================
-       §6 — FORM ELEMENTS (Graphical Inputs with Icons)
+       §7 — FORM ELEMENTS
        ============================================================ */
     .input-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      min-width: 0;
     }
     .input-group {
       display: flex; flex-direction: column; gap: 7px;
@@ -296,14 +432,11 @@
     .main-label {
       font-size: .82rem; color: var(--text-muted); font-weight: 700;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      display: flex; align-items: center; gap: 5px;
-    }
-    .main-label .material-icons-round {
-      font-size: 1rem; color: var(--primary); opacity: 0.85;
+      display: flex; align-items: center; gap: 6px;
+      min-width: 0;
     }
     .main-label--accent { color: var(--primary); }
     .main-label--danger { color: var(--danger); }
-    .main-label--danger .material-icons-round { color: var(--danger); }
 
     input[type="text"], input[type="number"] {
       background: var(--bg-surface-variant);
@@ -311,41 +444,261 @@
       color: var(--text-main);
       padding: 13px 14px;
       border-radius: var(--radius-md);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       outline: none;
       transition: var(--transition);
       width: 100%;
-      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.02);
+      min-width: 0;
+      box-shadow: var(--shadow-input);
     }
-    input::placeholder { font-weight: 400; color: var(--text-muted); opacity: 0.6; font-size: 0.84rem; }
+    input::placeholder { font-weight: 400; color: var(--text-muted); opacity: 0.65; font-size: 0.82rem; }
     input:hover { border-color: var(--text-muted); }
     input:focus {
       background: var(--bg-surface-solid);
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px var(--primary-soft), 0 4px 12px -2px var(--primary-glow);
+      box-shadow: 0 0 0 4px var(--primary-soft), 0 8px 18px -6px var(--primary-glow);
       transform: translateY(-1px);
     }
 
+        /* ============================================================
+       §7.0 — HS CODE LOOKUP BAR (NEZYZEH)
+       ============================================================ */
+    .hs-lookup-box {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--primary-soft), var(--bg-surface-variant));
+      border: 1.5px solid rgba(37, 99, 235, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+    .hs-lookup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hs-lookup-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .hs-external-link {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .hs-external-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .hs-lookup-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-hs-fetch {
+      background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.5), 0 3px 0 #1e3a8a;
+      transition: var(--transition);
+    }
+    .btn-hs-fetch:hover { transform: translateY(-2px); }
+    .btn-hs-fetch:active { transform: translateY(1px); }
+    .btn-hs-fetch:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+    .hs-lookup-status {
+      font-size: 0.75rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    
+    .hs-results-list {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-top: 2px;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border);
+    }
+    .hs-results-list.visible {
+      display: flex;
+    }
+    .hs-result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-surface-variant);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: right;
+      width: 100%;
+    }
+    .hs-result-item:hover,
+    .hs-result-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+    .hs-result-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+    .hs-result-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+      direction: ltr;
+      text-align: right;
+    }
+    .hs-result-desc {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .hs-result-rate {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+      direction: ltr;
+    }
+    @media (max-width: 480px) {
+      .hs-result-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hs-result-rate {
+        align-self: flex-end;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hs-lookup-controls {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .btn-hs-fetch { width: 100%; }
+    }
+
+
+    .hs-json-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hs-btn-secondary {
+      background: var(--bg-surface-solid);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: var(--transition);
+    }
+    .hs-btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .hs-paste-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-surface-solid);
+      border: 1.5px dashed var(--primary);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+    .hs-paste-box.visible { display: flex; }
+    .hs-paste-textarea {
+      width: 100%;
+      min-height: 92px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface-variant);
+      color: var(--text-main);
+      padding: 9px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      direction: ltr;
+      text-align: left;
+      resize: vertical;
+      outline: none;
+    }
+
     /* ============================================================
-       §6.1 — PENALTY SECTION (BOX 047)
+       §7.1 — PENALTY SECTION (BOX 047)
        ============================================================ */
     .penalty-wrapper {
       grid-column: 1 / -1;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      background: linear-gradient(135deg, var(--bg-surface-variant), rgba(239, 68, 68, 0.03));
+      background: linear-gradient(135deg, var(--bg-surface-variant), rgba(239, 68, 68, 0.04));
       padding: 14px 16px;
       border-radius: var(--radius-lg);
       border: 1.5px dashed var(--border);
       transition: var(--transition);
+      min-width: 0;
     }
     .penalty-wrapper.active {
       border-color: var(--danger);
       border-style: solid;
       background: var(--danger-soft);
-      box-shadow: 0 6px 20px -6px rgba(239, 68, 68, 0.25);
+      box-shadow: 0 10px 24px -8px rgba(239, 68, 68, 0.28);
     }
     .penalty-header {
       display: flex;
@@ -360,28 +713,28 @@
       border: 1.5px solid var(--border);
       padding: 9px 16px;
       border-radius: var(--radius-md);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       transition: var(--transition);
       box-shadow: var(--shadow-sm);
     }
     .btn-penalty-toggle:hover {
       border-color: var(--danger);
       color: var(--danger);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
     .btn-penalty-toggle.active {
-      background: linear-gradient(135deg, #ef4444, #dc2626);
+      background: linear-gradient(135deg, #f87171, #ef4444, #dc2626);
       color: #ffffff;
       border-color: transparent;
-      box-shadow: 0 6px 16px -3px rgba(239, 68, 68, 0.4);
+      box-shadow: 0 8px 18px -4px rgba(239, 68, 68, 0.48), inset 0 -2px 0 rgba(0,0,0,0.2);
     }
     .penalty-hint {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       font-weight: 600;
       display: flex; align-items: center; gap: 4px;
@@ -393,9 +746,7 @@
       margin-top: 4px;
       animation: fadeInDropdown 0.25s ease;
     }
-    .penalty-wrapper.active .penalty-input-box {
-      display: flex;
-    }
+    .penalty-wrapper.active .penalty-input-box { display: flex; }
     .penalty-input-box input {
       border-color: var(--danger);
       background: var(--bg-surface-solid);
@@ -405,21 +756,24 @@
     }
 
     /* ============================================================
-       §7 — SEARCHABLE DROPDOWN
+       §8 — SEARCHABLE DROPDOWN
        ============================================================ */
-    .custom-select-wrapper { position: relative; width: 100%; }
+    .custom-select-wrapper { position: relative; width: 100%; min-width: 0; }
     .custom-select-trigger {
       background: var(--bg-surface-variant);
       border: 1.5px solid var(--border);
       color: var(--text-main);
       padding: 13px 14px;
       border-radius: var(--radius-md);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       display: flex; justify-content: space-between; align-items: center;
+      gap: 6px;
       transition: var(--transition);
       user-select: none;
+      box-shadow: var(--shadow-input);
+      min-width: 0;
     }
     .custom-select-trigger:hover { border-color: var(--text-muted); }
     .custom-select-wrapper.open .custom-select-trigger {
@@ -428,7 +782,7 @@
       box-shadow: 0 0 0 4px var(--primary-soft);
     }
     .custom-select-trigger span:first-child {
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
     }
     .custom-select-trigger .material-icons-round {
       transition: transform .3s ease; font-size: 1.25rem; color: var(--text-muted); flex-shrink: 0;
@@ -442,14 +796,14 @@
       background: var(--bg-surface-solid);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-3d);
       z-index: 1000;
       display: none; flex-direction: column; overflow: hidden;
       animation: fadeInDropdown .2s ease;
     }
     @keyframes fadeInDropdown {
-      from { opacity: 0; transform: translateY(-6px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
     .custom-select-wrapper.open .custom-select-dropdown { display: flex; }
 
@@ -467,9 +821,9 @@
       max-height: 220px; overflow-y: auto; list-style: none;
     }
     .custom-select-option {
-      padding: 10px 14px; font-size: 0.85rem; cursor: pointer;
+      padding: 10px 14px; font-size: 0.84rem; cursor: pointer;
       color: var(--text-main); transition: background .15s ease;
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
       border-bottom: 1px solid var(--bg-surface-variant);
     }
     .custom-select-option:hover, .custom-select-option.selected {
@@ -477,30 +831,34 @@
     }
     .custom-select-option.hidden { display: none; }
     .custom-select-no-result {
-      padding: 14px; font-size: 0.85rem; color: var(--text-muted);
+      padding: 14px; font-size: 0.84rem; color: var(--text-muted);
       text-align: center; display: none;
     }
 
     /* ============================================================
-       §8 — MODERN INTERACTIVE CHECKBOX CARDS
+       §9 — 3D INTERACTIVE CHECKBOX CARDS
        ============================================================ */
     .checkbox-container {
       grid-column: 1 / -1;
       background: var(--bg-surface-variant);
-      padding: 16px;
+      padding: 15px;
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
-      margin-top: 2px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+      min-width: 0;
+    }
+    [data-theme="dark"] .checkbox-container {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
     }
     .checkbox-container-title {
       font-size: .86rem; color: var(--primary); font-weight: 800;
-      margin-bottom: 12px; display: flex; align-items: center; gap: 7px;
+      margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
     }
     .checkbox-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
     }
     .checkbox-grid--3cols {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
     }
 
     .check-item {
@@ -508,38 +866,103 @@
       font-size: .78rem; color: var(--text-main); font-weight: 600;
       user-select: none; min-width: 0;
       background: var(--bg-surface-solid);
-      padding: 10px 11px;
+      padding: 10px 10px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
       transition: var(--transition);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      box-shadow: 0 3px 0 rgba(148, 163, 184, 0.14);
     }
     .check-item:hover {
       border-color: var(--primary);
-      transform: translateY(-1px);
+      transform: translateY(-1.5px);
+    }
+    .check-item:active {
+      transform: translateY(1px);
+      box-shadow: none;
     }
     .check-item:has(input:checked) {
       border-color: var(--primary);
       background: var(--primary-soft);
       color: var(--primary);
       font-weight: 700;
-      box-shadow: 0 3px 10px -3px var(--primary-glow);
+      box-shadow: 0 4px 12px -4px var(--primary-glow), inset 0 1px 0 rgba(255,255,255,0.5);
     }
     .check-item span {
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
     }
     .check-item input[type="checkbox"] {
       width: 17px; height: 17px; cursor: pointer;
       accent-color: var(--primary); flex-shrink: 0;
     }
 
+
+    .box042-dropdown-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .box042-select {
+      width: 100%;
+      background: var(--bg-surface-solid);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .box042-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .box042-selected-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .box042-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+    .box042-tag-remove {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.78rem;
+      line-height: 1;
+      transition: var(--transition);
+    }
+    .box042-tag-remove:hover {
+      background: var(--danger);
+      transform: scale(1.08);
+    }
+
     /* ============================================================
-       §9 — TACTILE 3D ACTION BUTTONS WITH SHINE EFFECT
+       §10 — TACTILE 3D ACTION BUTTONS
        ============================================================ */
     .btn-group {
       grid-column: 1 / -1;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
       margin-top: 8px;
       direction: ltr;
@@ -548,51 +971,60 @@
     .calc-btn {
       width: 100%; color: #fff; border: none;
       padding: 16px 12px; border-radius: var(--radius-md);
-      font-size: 1.02rem; font-weight: 800;
+      font-size: 1rem; font-weight: 800;
       cursor: pointer; transition: var(--transition);
-      display: flex; align-items: center; justify-content: center; gap: 8px;
+      display: flex; align-items: center; justify-content: center; gap: 9px;
       white-space: nowrap;
       position: relative;
       overflow: hidden;
+      transform: translateY(0);
     }
     .calc-btn::after {
       content: '';
-      position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+      position: absolute; top: 0; left: -110%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
       transform: skewX(-20deg);
-      transition: 0.6s ease;
+      transition: 0.65s ease;
     }
-    .calc-btn:hover::after { left: 130%; }
+    .calc-btn:hover::after { left: 135%; }
     .calc-btn:hover  { transform: translateY(-3px); }
-    .calc-btn:active { transform: translateY(0) scale(.98); }
+    .calc-btn:hover .icon-3d { transform: scale(1.12) rotate(-6deg); }
+    .calc-btn:active { transform: translateY(2px) scale(.985); }
 
     .calc-btn--azad {
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
-      box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.55), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+      background: linear-gradient(145deg, #60a5fa 0%, #2563eb 48%, #1d4ed8 100%);
+      box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.58), 0 4px 0 #1e40af, inset 0 1px 1px rgba(255,255,255,0.45);
+    }
+    .calc-btn--azad:active {
+      box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.5), 0 1px 0 #1e40af;
     }
     .calc-btn--taavoni {
-      background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #059669 100%);
-      box-shadow: 0 10px 24px -6px rgba(16, 185, 129, 0.50), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+      background: linear-gradient(145deg, #34d399 0%, #10b981 48%, #059669 100%);
+      box-shadow: 0 12px 24px -8px rgba(16, 185, 129, 0.52), 0 4px 0 #047857, inset 0 1px 1px rgba(255,255,255,0.45);
+    }
+    .calc-btn--taavoni:active {
+      box-shadow: 0 4px 10px -4px rgba(16, 185, 129, 0.45), 0 1px 0 #047857;
     }
 
     /* ============================================================
-       §10 — GRAPHICAL RESULTS DASHBOARD
+       §11 — 3D RESULTS DASHBOARD
        ============================================================ */
     .result-card {
       background: var(--bg-surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-radius: var(--radius-xl);
       border: 2px solid var(--primary);
-      padding: 26px;
-      box-shadow: var(--shadow);
+      padding: 24px;
+      box-shadow: var(--shadow-3d);
       transition: var(--transition);
       display: none;
-      animation: slideUp .4s cubic-bezier(0.16, 1, 0.3, 1);
+      min-width: 0;
+      animation: popIn3D .45s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(20px) scale(0.98); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes popIn3D {
+      from { opacity: 0; transform: translateY(22px) rotateX(8deg) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); }
     }
     .result-card.visible { display: block; }
     .result-card.taavoni-mode { border-color: var(--success); }
@@ -600,30 +1032,31 @@
     .result-kpi {
       background: var(--kpi-bg);
       border-radius: var(--radius-lg);
-      padding: 26px 18px;
+      padding: 26px 16px;
       text-align: center; color: var(--kpi-text);
       margin-bottom: 16px;
-      box-shadow: 0 14px 30px -8px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 16px 32px -10px rgba(37, 99, 235, 0.48), inset 0 1px 1px rgba(255,255,255,0.35), inset 0 -4px 0 rgba(0,0,0,0.16);
       position: relative; overflow: hidden;
     }
     .result-kpi::before, .result-kpi::after {
       content: ''; position: absolute; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08); pointer-events: none;
+      background: rgba(255, 255, 255, 0.10); pointer-events: none;
     }
-    .result-kpi::before { width: 140px; height: 140px; top: -50px; right: -30px; }
-    .result-kpi::after  { width: 100px; height: 100px; bottom: -40px; left: -20px; }
+    .result-kpi::before { width: 160px; height: 160px; top: -55px; right: -35px; }
+    .result-kpi::after  { width: 110px; height: 110px; bottom: -45px; left: -25px; }
 
     .kpi-title {
-      font-size: .9rem; font-weight: 700; opacity: .94;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: .9rem; font-weight: 700; opacity: .95;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
       position: relative; z-index: 1;
     }
     .kpi-val {
-      font-size: clamp(1.65rem, 5vw, 2.45rem);
+      font-size: clamp(1.55rem, 5.2vw, 2.45rem);
       font-weight: 900; margin-top: 8px;
       cursor: pointer; direction: ltr; display: inline-block;
       position: relative; z-index: 1;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.18);
+      text-shadow: 0 3px 12px rgba(0,0,0,0.22);
+      word-break: break-word;
     }
 
     /* Visual Breakdown Bar */
@@ -631,34 +1064,37 @@
       background: var(--bg-surface-variant);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 13px 14px;
       margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
     }
     .breakdown-header {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
       font-size: 0.76rem; font-weight: 800; color: var(--text-muted);
       margin-bottom: 8px;
     }
     .breakdown-bar {
-      height: 10px; border-radius: 99px; overflow: hidden;
+      height: 11px; border-radius: 99px; overflow: hidden;
       display: flex; gap: 2px; background: var(--border);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.12);
     }
     .bd-seg { height: 100%; transition: width 0.5s ease; }
-    .bd-seg--tariff { background: #3b82f6; }
-    .bd-seg--vat    { background: #8b5cf6; }
-    .bd-seg--042    { background: #10b981; }
-    .bd-seg--other  { background: #f59e0b; }
+    .bd-seg--tariff { background: linear-gradient(90deg, #60a5fa, #2563eb); }
+    .bd-seg--vat    { background: linear-gradient(90deg, #a78bfa, #7c3aed); }
+    .bd-seg--042    { background: linear-gradient(90deg, #34d399, #059669); }
+    .bd-seg--other  { background: linear-gradient(90deg, #fbbf24, #d97706); }
     .bd-legend {
-      display: flex; flex-wrap: wrap; gap: 10px 14px;
-      margin-top: 8px; font-size: 0.72rem; font-weight: 700; color: var(--text-muted);
+      display: flex; flex-wrap: wrap; gap: 8px 14px;
+      margin-top: 9px; font-size: 0.72rem; font-weight: 700; color: var(--text-muted);
     }
     .bd-legend-item { display: flex; align-items: center; gap: 5px; }
     .bd-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
     .details-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
+      min-width: 0;
     }
 
     .detail-item {
@@ -673,6 +1109,7 @@
       cursor: pointer; min-width: 0;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 3px 0 rgba(148, 163, 184, 0.14);
     }
     .detail-item::before {
       content: ''; position: absolute; top: 0; left: 20%; right: 20%; height: 2.5px;
@@ -691,20 +1128,18 @@
       border-color: var(--danger);
       background: var(--danger-soft);
     }
-    .detail-item--penalty::before { background: var(--danger); opacity: 0.8; }
+    .detail-item--penalty::before { background: var(--danger); opacity: 0.85; }
     .detail-item--penalty .detail-title,
-    .detail-item--penalty .detail-val {
-      color: var(--danger);
-    }
+    .detail-item--penalty .detail-val { color: var(--danger); }
 
     .detail-title {
-      font-size: clamp(0.65rem, 1.9vw, 0.79rem);
+      font-size: clamp(0.66rem, 1.9vw, 0.79rem);
       color: var(--text-muted);
       font-weight: 700;
       line-height: 1.3;
     }
     .detail-val {
-      font-size: clamp(0.74rem, 2.4vw, 0.98rem);
+      font-size: clamp(0.73rem, 2.3vw, 0.96rem);
       font-weight: 800;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       color: var(--text-main);
@@ -714,16 +1149,16 @@
     }
 
     /* ============================================================
-       §11 — BOX 042 & BOX 049 (Side-by-Side Ledger Cards)
+       §12 — BOX 042 & BOX 049
        ============================================================ */
     .boxes-row {
       grid-column: 1 / -1;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin-top: 4px;
     }
-    .boxes-row--single { grid-template-columns: 1fr; }
+    .boxes-row--single { grid-template-columns: minmax(0, 1fr); }
 
     .box042 {
       background: var(--box042-bg);
@@ -761,6 +1196,7 @@
       flex-wrap: wrap; gap: 4px;
       cursor: pointer; transition: var(--transition);
       min-width: 0;
+      box-shadow: 0 2px 0 rgba(148, 163, 184, 0.12);
     }
     .box042-chip:hover, .chip:hover {
       border-color: var(--primary);
@@ -776,7 +1212,7 @@
     }
 
     /* ============================================================
-       §12 — DISCOUNT CHECKBOX & TOTAL BAR
+       §13 — DISCOUNT CHECKBOX & TOTAL BAR
        ============================================================ */
     .discount-box-wrapper {
       grid-column: 1 / -1;
@@ -790,71 +1226,75 @@
 
     .total-payment {
       grid-column: 1 / -1;
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      background: linear-gradient(145deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
       color: #fff;
       padding: 18px 22px;
       border-radius: var(--radius-md);
-      display: flex; justify-content: space-between; align-items: center;
-      font-weight: 900; font-size: 1.16rem; margin-top: 6px;
-      box-shadow: 0 10px 26px -6px rgba(37, 99, 235, 0.45);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-weight: 900; font-size: 1.14rem; margin-top: 6px;
+      box-shadow: 0 12px 26px -8px rgba(37, 99, 235, 0.5), 0 4px 0 #1e40af, inset 0 1px 1px rgba(255,255,255,0.35);
       cursor: pointer;
       transition: var(--transition);
     }
     .total-payment:hover { transform: translateY(-2px); }
+    .total-payment:active { transform: translateY(2px); }
     .total-payment.taavoni {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      box-shadow: 0 10px 26px -6px rgba(16, 185, 129, 0.45);
+      background: linear-gradient(145deg, #34d399 0%, #10b981 55%, #059669 100%);
+      box-shadow: 0 12px 26px -8px rgba(16, 185, 129, 0.48), 0 4px 0 #047857, inset 0 1px 1px rgba(255,255,255,0.35);
     }
 
     .mode-badge {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 4px 13px; border-radius: var(--radius-pill);
-      font-size: .76rem; font-weight: 800; margin-right: auto;
+      font-size: .75rem; font-weight: 800; margin-right: auto;
     }
     .mode-badge--azad    { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary); }
     .mode-badge--taavoni { background: var(--success-soft); color: var(--success); border: 1px solid var(--success); }
 
     /* ============================================================
-       §13 — TOAST & MODAL & TOOLTIP
+       §14 — TOAST & MODAL & TOOLTIP
        ============================================================ */
     .toast {
-      position: fixed; bottom: 26px; left: 50%;
+      position: fixed; bottom: 24px; left: 50%;
       transform: translateX(-50%) translateY(80px);
       background: #0f172a; color: #fff;
-      padding: 12px 24px; border-radius: var(--radius-pill);
+      padding: 12px 22px; border-radius: var(--radius-pill);
       font-weight: 700; box-shadow: 0 12px 32px rgba(0,0,0,.35);
       opacity: 0; transition: all .35s cubic-bezier(.68,-.55,.265,1.55);
-      pointer-events: none; z-index: 9999; font-size: .86rem; text-align: center;
-      border: 1px solid rgba(255,255,255,0.1);
+      pointer-events: none; z-index: 9999; font-size: .85rem; text-align: center;
+      border: 1px solid rgba(255,255,255,0.12);
+      max-width: calc(100vw - 24px);
     }
     .toast.show  { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast.error { background: var(--danger); }
 
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center;
       opacity: 0; pointer-events: none; transition: var(--transition);
-      z-index: 10000; padding: 20px;
+      z-index: 10000; padding: 18px;
     }
     .modal-overlay.show { opacity: 1; pointer-events: auto; }
     .modal-card {
       background: var(--bg-surface-solid); border-radius: var(--radius-xl);
-      border: 1px solid var(--border); padding: 26px;
-      max-width: 460px; width: 100%; box-shadow: var(--shadow);
+      border: 1px solid var(--border); padding: 24px;
+      max-width: 460px; width: 100%; box-shadow: var(--shadow-3d);
       transform: translateY(20px) scale(0.96); transition: var(--transition);
     }
     .modal-overlay.show .modal-card { transform: translateY(0) scale(1); }
     .modal-header {
-      display: flex; align-items: center; gap: 8px;
+      display: flex; align-items: center; gap: 10px;
       margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 12px;
     }
     .modal-header h3 { font-size: 1.08rem; font-weight: 800; }
-    .modal-body { font-size: .92rem; line-height: 1.8; white-space: pre-line; color: var(--text-main); }
+    .modal-body { font-size: .92rem; line-height: 1.85; white-space: pre-line; color: var(--text-main); }
     .modal-footer { display: flex; justify-content: flex-end; margin-top: 20px; }
     .modal-close-btn {
-      background: var(--primary); color: #fff; border: none;
+      background: linear-gradient(145deg, #3b82f6, #2563eb); color: #fff; border: none;
       padding: 10px 24px; border-radius: var(--radius-md); cursor: pointer; font-weight: 700;
+      box-shadow: 0 6px 14px -4px rgba(37,99,235,0.45);
     }
 
     #calcTooltip {
@@ -877,61 +1317,88 @@
     #resultContent .result-kpi { cursor: pointer; }
 
     /* ============================================================
-       §14 — MOBILE RESPONSIVE RULES
+       §15 — MOBILE RESPONSIVE & REDUCED MOTION
        ============================================================ */
     @media (max-width: 640px) {
-      .input-grid { gap: 10px; }
-      .main-label { font-size: 0.73rem; }
+      .input-grid { gap: 11px; }
+      .main-label { font-size: 0.73rem; gap: 4px; }
       input[type="text"], input[type="number"], .custom-select-trigger {
         padding: 11px 10px;
-        font-size: 0.86rem;
+        font-size: 0.88rem;
       }
 
       .checkbox-grid--3cols {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px 4px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
       }
       .check-item {
-        font-size: 0.68rem;
-        padding: 8px 6px;
-        gap: 4px;
+        font-size: 0.72rem;
+        padding: 9px 8px;
+        gap: 5px;
       }
       .check-item input[type="checkbox"] {
-        width: 14px; height: 14px;
+        width: 15px; height: 15px;
       }
 
       .details-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .details-grid .detail-item--spacer {
+        display: none;
+      }
+      .boxes-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .btn-group { gap: 10px; }
+      .calc-btn {
+        padding: 14px 8px;
+        font-size: 0.88rem;
         gap: 6px;
       }
-      .btn-group { gap: 8px; }
-      .calc-btn {
-        padding: 14px 6px;
-        font-size: 0.86rem;
-        gap: 5px;
-      }
-      .calc-btn .material-icons-round { font-size: 1.15rem; }
     }
 
     @media (max-width: 480px) {
-      body { padding: 12px 8px 32px; }
+      body { padding: 12px 10px 34px; }
       .app-header { padding: 10px 12px; border-radius: var(--radius-lg); }
-      .app-title { font-size: 1.05rem; gap: 7px; }
-      .app-title-badge { width: 34px; height: 34px; border-radius: 10px; }
+      .app-title { font-size: 1.05rem; gap: 8px; }
+      .app-title-badge { width: 36px; height: 36px; border-radius: 11px; }
       .app-title-sub { display: none; }
-      .btn-header { padding: 6px 9px; font-size: 0.75rem; }
-      .theme-toggle { width: 36px; height: 36px; border-radius: 10px; }
+      .btn-header { padding: 6px 9px; font-size: 0.74rem; }
+      .theme-toggle { width: 36px; height: 36px; border-radius: 11px; }
       .card, .result-card { padding: 16px 12px; border-radius: var(--radius-lg); }
-      .total-payment { flex-direction: column; gap: 6px; text-align: center; font-size: 0.98rem; padding: 14px; }
-      .boxes-row { gap: 6px; }
-      .box042 { padding: 10px 8px; }
+      .total-payment {
+        flex-direction: column; gap: 6px; text-align: center;
+        font-size: 0.98rem; padding: 14px;
+      }
+      .box042 { padding: 11px 9px; }
       .penalty-wrapper { padding: 12px; }
       .btn-penalty-toggle { width: 100%; justify-content: center; }
+      .checkbox-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .orb-3d--1 { width: 160px; height: 160px; }
+      .orb-3d--2 { width: 140px; height: 140px; }
+      .orb-3d--3 { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
+  <!-- لایه پس‌زمینه سه‌بعدی معلق -->
+  <div class="bg-3d-layer" aria-hidden="true">
+    <div class="orb-3d orb-3d--1"></div>
+    <div class="orb-3d orb-3d--2"></div>
+    <div class="orb-3d orb-3d--3"></div>
+  </div>
 
   <!-- ==================== LOADING OVERLAY ==================== -->
   <div id="loadingOverlay" class="loading-overlay" role="status" aria-label="در حال بارگذاری">
@@ -953,8 +1420,30 @@
     <header class="app-header">
       <div class="header-group">
         <div class="app-title">
-          <div class="app-title-badge">
-            <span class="material-icons-round" aria-hidden="true">local_shipping</span>
+          <div class="app-title-badge" aria-hidden="true">
+            <!-- آیکن سه‌بعدی کانتینر/کامیون گمرک -->
+            <span class="icon-3d icon-3d--lg">
+              <svg viewBox="0 0 48 48" fill="none">
+                <defs>
+                  <linearGradient id="shipTop" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#dbeafe"/>
+                  </linearGradient>
+                  <linearGradient id="shipSide" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#bfdbfe"/>
+                    <stop offset="100%" stop-color="#93c5fd"/>
+                  </linearGradient>
+                  <linearGradient id="boxGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fde047"/>
+                    <stop offset="100%" stop-color="#f59e0b"/>
+                  </linearGradient>
+                </defs>
+                <path d="M24 6L41 15.5V32.5L24 42L7 32.5V15.5L24 6Z" fill="url(#shipSide)" opacity="0.95"/>
+                <path d="M24 6L41 15.5L24 25L7 15.5L24 6Z" fill="url(#shipTop)"/>
+                <path d="M24 25L41 15.5V32.5L24 42V25Z" fill="#60a5fa"/>
+                <path d="M18 11.5L31 18.8V24L18 16.7V11.5Z" fill="url(#boxGold)"/>
+              </svg>
+            </span>
           </div>
           <div>
             <span>گمرک‌یار</span>
@@ -976,17 +1465,92 @@
     </header>
 
     <!-- INPUT CARD -->
-    <main class="card">
+    <main class="card" id="mainInputCard">
       <div class="section-title">
-        <span class="material-icons-round title-icon" aria-hidden="true">tune</span>
+        <span class="title-icon-wrap" aria-hidden="true">
+          <span class="icon-3d">
+            <svg viewBox="0 0 36 36" fill="none">
+              <defs>
+                <linearGradient id="gTune" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#60a5fa"/>
+                  <stop offset="100%" stop-color="#1d4ed8"/>
+                </linearGradient>
+                <linearGradient id="gKnob" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fde047"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+              <rect x="4" y="9" width="28" height="4" rx="2" fill="url(#gTune)"/>
+              <circle cx="13" cy="11" r="4.5" fill="url(#gKnob)"/>
+              <rect x="4" y="23" width="28" height="4" rx="2" fill="url(#gTune)"/>
+              <circle cx="24" cy="25" r="4.5" fill="url(#gKnob)"/>
+            </svg>
+          </span>
+        </span>
         متغیرهای واردات کالا
       </div>
 
       <div class="input-grid">
+        <!-- ۰. استعلام سریع HS Code و درصد تعرفه (ابتدای متغیرها پس از لودینگ) -->
+        <div class="hs-lookup-box" id="hsLookupBox">
+          <div class="hs-lookup-header">
+            <span class="hs-lookup-title">
+              <span class="icon-3d icon-3d--sm" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <defs>
+                    <linearGradient id="gHs" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1d4ed8"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="4" y="6" width="24" height="20" rx="5" fill="url(#gHs)"/>
+                  <path d="M10 13h12M10 19h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              استعلام HS Code و درصد تعرفه (Neyzeh)
+            </span>
+            <a class="hs-external-link" id="hsExternalLink" href="https://neyzeh.com/tools/hs-lookup/search?q=16041400" target="_blank" rel="noopener">
+              باز کردن در نی‌زه
+              <span class="material-icons-round" style="font-size:0.95rem">open_in_new</span>
+            </a>
+          </div>
+          <div class="hs-lookup-controls">
+            <input type="text" id="inpHsCode" inputmode="numeric" placeholder="کد HS یا نام کالا (مثل: 16041400 یا ماهی تن)" value="16041400" autocomplete="off" style="direction:ltr">
+            <button type="button" class="btn-hs-fetch" id="btnFetchHs">
+              <span class="material-icons-round" style="font-size:1.05rem">search</span>
+              دریافت تعرفه
+            </button>
+          </div>
+          <div class="hs-lookup-status" id="hsLookupStatus">
+            کد HS یا نام کالا را وارد کرده و «دریافت تعرفه» را بزنید تا نتایج JSON به‌صورت لیست قابل انتخاب نمایش داده شوند.
+          </div>
+          <div class="hs-json-tools">
+            <button type="button" class="hs-btn-secondary" id="btnToggleHsPaste">
+              <span class="material-icons-round" style="font-size:0.95rem">data_object</span>
+              وارد کردن دستی JSON (از Network مرورگر)
+            </button>
+          </div>
+          <div class="hs-paste-box" id="hsPasteBox">
+            <textarea class="hs-paste-textarea" id="inpHsJsonPaste" placeholder='JSON خروجی نی‌زه را اینجا پیست کنید...'></textarea>
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+              <button type="button" class="hs-btn-secondary" id="btnParseHsJson">تبدیل به لیست قابل انتخاب</button>
+            </div>
+          </div>
+          <div class="hs-results-list" id="hsResultsList" role="listbox" aria-label="نتایج جستجوی HS Code"></div>
+        </div>
         <!-- ۱. وزن و ارزش -->
         <div class="input-group">
           <label class="main-label" for="inpWeight">
-            <span class="material-icons-round" aria-hidden="true">scale</span>
+            <span class="icon-3d icon-3d--sm" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <defs>
+                  <linearGradient id="gWt" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2563eb"/>
+                  </linearGradient>
+                </defs>
+                <path d="M11 8a5 5 0 0 1 10 0v2h3.5l2.5 17H5L7.5 10H11V8Z" fill="url(#gWt)"/>
+                <circle cx="16" cy="8" r="2.2" fill="#e0f2fe"/>
+              </svg>
+            </span>
             وزن خالص (کیلوگرم)
           </label>
           <input type="text" id="inpWeight" inputmode="decimal" placeholder="مثال: 1,500" autocomplete="off">
@@ -994,7 +1558,17 @@
 
         <div class="input-group">
           <label class="main-label" for="inpAmount">
-            <span class="material-icons-round" aria-hidden="true">payments</span>
+            <span class="icon-3d icon-3d--sm" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <defs>
+                  <linearGradient id="gPay" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/>
+                  </linearGradient>
+                </defs>
+                <rect x="4" y="9" width="24" height="15" rx="4" fill="url(#gPay)"/>
+                <circle cx="16" cy="16.5" r="4" fill="#d1fae5"/>
+              </svg>
+            </span>
             ارزش کل (ارز خارجی)
           </label>
           <input type="text" id="inpAmount" inputmode="decimal" placeholder="مثال: 50,000" autocomplete="off">
@@ -1003,7 +1577,17 @@
         <!-- ۲. ارز با قابلیت جستجو و نرخ ارز -->
         <div class="input-group">
           <label class="main-label" id="currencyLabel">
-            <span class="material-icons-round" aria-hidden="true">currency_exchange</span>
+            <span class="icon-3d icon-3d--sm" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <defs>
+                  <linearGradient id="gCur" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#ea580c"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="16" cy="16" r="11" fill="url(#gCur)"/>
+                <path d="M16 9v14M12.5 13c0-1.5 1.5-2.5 3.5-2.5s3.5 1 3.5 2.5-1.5 2-3.5 2.5-3.5 1-3.5 2.5 1.5 2.5 3.5 2.5 3.5-1 3.5-2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
             انتخاب ارز گمرکی
           </label>
           <input type="hidden" id="inpCurrency" value="">
@@ -1024,7 +1608,17 @@
 
         <div class="input-group">
           <label class="main-label" for="inpRate">
-            <span class="material-icons-round" aria-hidden="true">trending_up</span>
+            <span class="icon-3d icon-3d--sm" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <defs>
+                  <linearGradient id="gRate" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#4f46e5"/>
+                  </linearGradient>
+                </defs>
+                <rect x="4" y="6" width="24" height="20" rx="4" fill="url(#gRate)"/>
+                <path d="M9 20l4.5-4.5 3.5 3.5L23 12" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
             نرخ ارز (ریال)
           </label>
           <input type="text" id="inpRate" inputmode="decimal" placeholder="درج خودکار یا دستی" autocomplete="off">
@@ -1033,7 +1627,19 @@
         <!-- ۳. تعرفه و بیمه دستی -->
         <div class="input-group">
           <label class="main-label" for="inpTariff">
-            <span class="material-icons-round" aria-hidden="true">percent</span>
+            <span class="icon-3d icon-3d--sm" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <defs>
+                  <linearGradient id="gPct" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#db2777"/>
+                  </linearGradient>
+                </defs>
+                <rect x="5" y="5" width="22" height="22" rx="7" fill="url(#gPct)"/>
+                <path d="M21 11L11 21" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="11.5" cy="11.5" r="2" fill="#fff"/>
+                <circle cx="20.5" cy="20.5" r="2" fill="#fff"/>
+              </svg>
+            </span>
             حقوق ورودی (٪)
           </label>
           <input type="number" id="inpTariff" value="5" step="1" style="direction:ltr">
@@ -1041,7 +1647,17 @@
 
         <div class="input-group">
           <label class="main-label main-label--accent" for="inpManualInsurance">
-            <span class="material-icons-round" aria-hidden="true">verified_user</span>
+            <span class="icon-3d icon-3d--sm" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <defs>
+                  <linearGradient id="gShd" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/>
+                  </linearGradient>
+                </defs>
+                <path d="M16 4l10 4v7c0 6.5-4.3 11.2-10 13-5.7-1.8-10-6.5-10-13V8l10-4Z" fill="url(#gShd)"/>
+                <path d="M12 16l2.8 2.8L20.5 13" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
             بیمه حمل (ریال - اختیاری)
           </label>
           <input type="text" id="inpManualInsurance" inputmode="decimal" placeholder="خالی = محاسبه خودکار" autocomplete="off">
@@ -1051,7 +1667,12 @@
         <div class="penalty-wrapper" id="penaltyWrapper">
           <div class="penalty-header">
             <button type="button" class="btn-penalty-toggle" id="btnTogglePenalty">
-              <span class="material-icons-round" style="font-size:1.15rem">gavel</span>
+              <span class="icon-3d icon-3d--sm" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M16 4L28 25H4L16 4Z" fill="#ef4444"/>
+                  <path d="M16 12v6M16 21.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </span>
               <span id="btnPenaltyText">افزودن جریمه گمرکی (باکس ۰۴۷)</span>
             </button>
             <span class="penalty-hint">
@@ -1061,7 +1682,7 @@
           </div>
           <div class="penalty-input-box" id="penaltyInputBox">
             <label class="main-label main-label--danger" for="inpPenalty">
-              <span class="material-icons-round" aria-hidden="true">warning_amber</span>
+              <span class="material-icons-round" aria-hidden="true" style="font-size:1rem">warning_amber</span>
               مبلغ جریمه باکس ۰۴۷ (ریال)
             </label>
             <input type="text" id="inpPenalty" inputmode="decimal" placeholder="مبلغ جریمه را به ریال وارد کنید..." autocomplete="off">
@@ -1071,7 +1692,12 @@
         <!-- چک‌باکس‌های ثابت -->
         <div class="checkbox-container">
           <div class="checkbox-container-title">
-            <span class="material-icons-round" style="font-size:1.15rem" aria-hidden="true">verified</span>
+            <span class="icon-3d icon-3d--sm" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="12" fill="#2563eb"/>
+                <path d="M11 16.5l3.2 3.2L21.5 12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
             موارد محاسباتی ثابت (فعال / غیرفعال)
           </div>
           <div class="checkbox-grid">
@@ -1080,38 +1706,56 @@
           </div>
         </div>
 
-        <!-- چک‌باکس‌های باکس ۰۴۲ (۳ ستونه) -->
+        <!-- چک‌باکس‌های باکس ۰۴۲ -->
         <div class="checkbox-container">
           <div class="checkbox-container-title">
-            <span class="material-icons-round" style="font-size:1.15rem" aria-hidden="true">account_balance_wallet</span>
+            <span class="icon-3d icon-3d--sm" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <defs>
+                  <linearGradient id="gWal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/>
+                  </linearGradient>
+                </defs>
+                <rect x="4" y="8" width="24" height="17" rx="4" fill="url(#gWal)"/>
+                <rect x="19" y="13.5" width="9" height="6" rx="2" fill="#a7f3d0"/>
+              </svg>
+            </span>
             تجمیع باکس ۰۴۲ (انتخاب موارد مشمول)
           </div>
-          <div class="checkbox-grid--3cols" id="box042Container">
-            <label class="check-item"><input type="checkbox" class="box042-item" data-type="tariff" data-rate="0.01"   data-name="هلال احمر" checked> <span>هلال احمر (۱٪)</span></label>
-            <label class="check-item"><input type="checkbox" class="box042-item" data-type="value"  data-rate="0.01"   data-name="نهاده دامی"> <span>نهاده دامی (۱٪)</span></label>
-            <label class="check-item"><input type="checkbox" class="box042-item" data-type="value"  data-rate="0.012"  data-name="عوارض ۱۲ در ۱۰۰۰" checked> <span>عوارض ۱۲ در ۱۰۰۰</span></label>
-            <label class="check-item"><input type="checkbox" class="box042-item" data-type="value"  data-rate="0.0005" data-name="پسماند"> <span>پسماند (۰.۰۵٪)</span></label>
-            <label class="check-item"><input type="checkbox" class="box042-item" data-type="weight" data-rate="2750"   data-name="گوشت قرمز"> <span>گوشت قرمز (۲۷۵۰)</span></label>
-            <label class="check-item"><input type="checkbox" class="box042-item" data-type="weight" data-rate="1100"   data-name="گوشت مرغ"> <span>گوشت مرغ (۱۱۰۰)</span></label>
-            <label class="check-item"><input type="checkbox" class="box042-item" data-type="value"  data-rate="0.10"   data-name="خودرو بنزینی"> <span>خودرو بنزینی (۱۰٪)</span></label>
-            <label class="check-item"><input type="checkbox" class="box042-item" data-type="value"  data-rate="0.05"   data-name="خودرو سواری"> <span>خودرو سواری (۵٪)</span></label>
-            <label class="check-item"><input type="checkbox" class="box042-item" data-type="value"  data-rate="0.10"   data-name="کالای آسیب‌رسان"> <span>کالای آسیب‌رسان</span></label>
-            <label class="check-item"><input type="checkbox" class="box042-item" data-type="weight" data-rate="200"    data-name="غلات/چوب/دانه"> <span>غلات/چوب (۲۰۰)</span></label>
-            <label class="check-item"><input type="checkbox" class="box042-item" data-type="weight" data-rate="300"    data-name="عوارض چای"> <span>چای (۳۰۰)</span></label>
-            <label class="check-item"><input type="checkbox" class="box042-item" data-type="weight" data-rate="500"    data-name="پنبه/کنجاله"> <span>پنبه/کنجاله (۵۰۰)</span></label>
-            <label class="check-item"><input type="checkbox" class="box042-item" data-type="weight" data-rate="700"    data-name="میوه و سبزیجات"> <span>میوه/سبزیجات</span></label>
-            <label class="check-item"><input type="checkbox" class="box042-item" data-type="weight" data-rate="14640"  data-name="سم کشاورزی"> <span>سم کشاورزی</span></label>
+          <div id="box042Container">
+            <div class="box042-dropdown-wrap">
+              <select id="box042Select" class="box042-select" aria-label="انتخاب عوارض باکس ۰۴۲">
+                <option value="">-- انتخاب عارضه برای افزودن به باکس ۰۴۲ --</option>
+              </select>
+            </div>
+            <div class="box042-selected-list" id="box042SelectedList" aria-label="موارد انتخاب‌شده باکس ۰۴۲"></div>
           </div>
         </div>
 
-        <!-- دکمه‌های محاسبه -->
+        <!-- دکمه‌های محاسبه سه‌بعدی -->
         <div class="btn-group">
           <button class="calc-btn calc-btn--azad" id="btnCalcAzad">
-            <span class="material-icons-round" aria-hidden="true">calculate</span>
+            <span class="icon-3d" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <rect x="6" y="4" width="20" height="24" rx="4" fill="#fff" fill-opacity="0.95"/>
+                <rect x="9.5" y="7.5" width="13" height="5" rx="1.5" fill="#2563eb"/>
+                <circle cx="11.5" cy="16.5" r="1.5" fill="#60a5fa"/>
+                <circle cx="16" cy="16.5" r="1.5" fill="#60a5fa"/>
+                <circle cx="20.5" cy="16.5" r="1.5" fill="#60a5fa"/>
+                <circle cx="11.5" cy="21" r="1.5" fill="#2563eb"/>
+                <rect x="14.5" y="19.5" width="7.5" height="3" rx="1.5" fill="#f59e0b"/>
+              </svg>
+            </span>
             محاسبه آزاد
           </button>
           <button class="calc-btn calc-btn--taavoni" id="btnCalcTaavoni">
-            <span class="material-icons-round" aria-hidden="true">apartment</span>
+            <span class="icon-3d" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M16 4l10 5.5V22.5L16 28 6 22.5V9.5L16 4Z" fill="#fff" fill-opacity="0.95"/>
+                <path d="M16 4l10 5.5L16 15 6 9.5 16 4Z" fill="#a7f3d0"/>
+                <path d="M16 15l10-5.5V22.5L16 28V15Z" fill="#34d399"/>
+              </svg>
+            </span>
             محاسبات تعاونی
           </button>
         </div>
@@ -1157,13 +1801,13 @@
       TOAST_DURATION:    3800,
 
       RATES: {
-        INSURANCE_DEFAULT:  0.0005,   
-        STANDARD_TAX:       0.0087,    
-        FOOD_DRUG_TAX:      0.002,    
-        ALIOLHESAB_TAX:     0.02,     
-        VAT:                0.10,     
-        TAavoni_DISCOUNT:   4 / 10,   
-        TARIFF_DISCOUNT:    0.50,     
+        INSURANCE_DEFAULT:  0.0005,
+        STANDARD_TAX:       0.0087,
+        FOOD_DRUG_TAX:      0.002,
+        ALIOLHESAB_TAX:     0.02,
+        VAT:                0.10,
+        TAavoni_DISCOUNT:   4 / 10,
+        TARIFF_DISCOUNT:    0.50,
       },
 
       FALLBACK_CURRENCIES: [
@@ -1186,12 +1830,12 @@
         'loadingOverlay', 'inpWeight', 'inpAmount', 'inpCurrency', 'inpRate',
         'inpTariff', 'inpManualInsurance', 'chkStandard', 'chkFoodDrug',
         'resultCard', 'resultTitle', 'resultContent', 'aboutModal',
-        'toast', 'themeIcon', 'box042Container',
+        'toast', 'themeIcon', 'box042Container', 'mainInputCard',
         'btnReset', 'btnAbout', 'btnTheme', 'btnCalcAzad',
         'btnCalcTaavoni', 'btnCloseModal',
         'currencySelectWrapper', 'currencyTrigger', 'currencyTriggerText',
         'currencySearchInput', 'currencyOptionsList', 'currencyNoResult',
-        'penaltyWrapper', 'btnTogglePenalty', 'btnPenaltyText', 'penaltyInputBox', 'inpPenalty'
+        'penaltyWrapper', 'btnTogglePenalty', 'btnPenaltyText', 'penaltyInputBox', 'inpPenalty', 'inpHsCode', 'btnFetchHs', 'hsLookupStatus', 'hsExternalLink', 'hsResultsList', 'btnToggleHsPaste', 'hsPasteBox', 'inpHsJsonPaste', 'btnParseHsJson'
       ];
       ids.forEach(id => { DOM[id] = document.getElementById(id); });
     }
@@ -1323,7 +1967,7 @@
       DOM.currencyTriggerText.textContent = label;
       DOM.inpRate.value = rate ? Number(rate).toLocaleString('en-US') : '';
       DOM.resultCard.classList.remove('visible');
-      
+
       DOM.currencySelectWrapper.classList.remove('open');
       DOM.currencySearchInput.value = '';
       filterCurrencies('');
@@ -1387,29 +2031,317 @@
       DOM.loadingOverlay.classList.add('hidden');
     }
 
+    
+    /* ==========================================================
+       §D2 — HS CODE & TARIFF LOOKUP (NEYZEH JSON LIST)
+       ========================================================== */
+    const HS_CONFIG = Object.freeze({
+      BASE_URL: 'https://neyzeh.com/tools/hs-lookup/search?q=',
+      // بهترین راه حل دائمی: Cloudflare Worker اختصاصی خودتان (مشابه gomrokyar.heidar.workers.dev)
+      PROXY_URL: 'https://hscode.heidar.workers.dev/?q=',
+      FALLBACK_PROXIES: [
+        u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+        u => 'https://corsproxy.io/?' + encodeURIComponent(u),
+      ],
+    });
+
+    function normalizeHsItems(payload) {
+      let arr = [];
+      if (Array.isArray(payload)) {
+        arr = payload;
+      } else if (payload && typeof payload === 'object') {
+        const candidates = [
+          payload.results,
+          payload.items,
+          payload.data,
+          payload.records,
+          payload.hits,
+          payload.rows,
+          payload.list,
+        ];
+        for (const c of candidates) {
+          if (Array.isArray(c)) { arr = c; break; }
+          if (c && typeof c === 'object' && Array.isArray(c.results)) { arr = c.results; break; }
+          if (c && typeof c === 'object' && Array.isArray(c.items))   { arr = c.items;   break; }
+        }
+        if (!arr.length && (payload.hs_code || payload.hsCode || payload.code || payload.tariff !== undefined)) {
+          arr = [payload];
+        }
+      }
+
+      return arr.map(item => {
+        if (!item || typeof item !== 'object') return null;
+
+        const code = String(
+          item.hs_code ?? item.hsCode ?? item.HS ?? item.hs ?? item.code ?? item.tariff_code ?? item.number ?? ''
+        ).trim();
+
+        const desc = String(
+          item.title_fa ?? item.titleFa ?? item.description ?? item.description_fa ?? item.title_en ?? item.title ?? item.name ?? item.fa_name ?? item.label ?? item.text ?? 'بدون شرح'
+        ).trim();
+
+        const rawRate =
+          item.import_duty ?? item.importDuty ?? item.duty ?? item.duty_rate ??
+          item.tariff ?? item.tariff_rate ?? item.maakhaz ?? item.rate ??
+          item.percent ?? item.hoghoogh_voroodi ?? null;
+
+        let rateNum = null;
+        let rateLabel = 'نامشخص';
+
+        if (rawRate !== null && rawRate !== undefined && rawRate !== '') {
+          const eng = toEnglishDigits(String(rawRate)).replace(/%/g, '').replace(/,/g, '.').trim();
+          const m = eng.match(/-?\d+(?:\.\d+)?/);
+          if (m) {
+            const parsed = parseFloat(m[0]);
+            if (!Number.isNaN(parsed)) {
+              rateNum = parsed;
+              rateLabel = `${parsed}%`;
+            }
+          } else {
+            rateLabel = String(rawRate);
+          }
+        }
+
+        if (!code && desc === 'بدون شرح' && rateNum === null) return null;
+        return { code, desc, rateNum, rateLabel, raw: item };
+      }).filter(Boolean);
+    }
+
+    function renderHsResultsList(items, query) {
+      const listEl = DOM.hsResultsList;
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      if (!items.length) {
+        listEl.classList.remove('visible');
+        return;
+      }
+
+      items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hs-result-item';
+        btn.setAttribute('role', 'option');
+
+        const main = document.createElement('div');
+        main.className = 'hs-result-main';
+
+        const codeEl = document.createElement('div');
+        codeEl.className = 'hs-result-code';
+        codeEl.textContent = item.code || query;
+
+        const descEl = document.createElement('div');
+        descEl.className = 'hs-result-desc';
+        descEl.textContent = item.desc;
+
+        main.appendChild(codeEl);
+        main.appendChild(descEl);
+
+        const rateEl = document.createElement('span');
+        rateEl.className = 'hs-result-rate';
+        rateEl.textContent = item.rateLabel;
+
+        btn.appendChild(main);
+        btn.appendChild(rateEl);
+
+        btn.addEventListener('click', () => {
+          listEl.querySelectorAll('.hs-result-item').forEach(el => el.classList.remove('selected'));
+          btn.classList.add('selected');
+
+          if (item.code) {
+            DOM.inpHsCode.value = item.code;
+            DOM.hsExternalLink.href = HS_CONFIG.BASE_URL + encodeURIComponent(item.code);
+          }
+
+          if (item.rateNum !== null) {
+            DOM.inpTariff.value = String(item.rateNum);
+            DOM.resultCard.classList.remove('visible');
+            DOM.hsLookupStatus.innerHTML = `✅ انتخاب شد: <strong>${item.code || query}</strong> — تعرفه <strong>${item.rateNum}٪</strong> در فیلد حقوق ورودی اعمال شد.`;
+            showToast(`✅ کد ${item.code || query} با تعرفه ${item.rateNum}٪ انتخاب شد.`);
+          } else {
+            DOM.hsLookupStatus.innerHTML = `ℹ️ کد <strong>${item.code || query}</strong> انتخاب شد، اما درصد تعرفه عددی نداشت (لطفاً دستی وارد کنید).`;
+            showToast(`کد ${item.code || query} انتخاب شد؛ درصد را دستی بررسی کنید.`);
+          }
+        });
+
+        listEl.appendChild(btn);
+      });
+
+      listEl.classList.add('visible');
+    }
+
+    function extractTariffFromText(text) {
+      if (!text) return null;
+      const patterns = [
+        /(?:حقوق\s*ورودی|ماخذ|تعرفه|tariff)[^\d%]{0,35}(\d+(?:[.,]\d+)?)\s*%/i,
+        /(\d+(?:[.,]\d+)?)\s*%\s*(?:حقوق\s*ورودی|تعرفه)/i,
+      ];
+      for (const re of patterns) {
+        const m = text.match(re);
+        if (m && m[1]) {
+          const val = parseFloat(toEnglishDigits(m[1]).replace(',', '.'));
+          if (!Number.isNaN(val) && val >= 0 && val <= 200) return val;
+        }
+      }
+      return null;
+    }
+
+    let hsReqId = 0;
+    async function fetchHsTariff(isLive = false) {
+      const code = toEnglishDigits(DOM.inpHsCode.value || '').trim();
+      if (!code) {
+        if (!isLive) showToast('لطفاً کد HS یا نام کالا را وارد کنید.', 'error');
+        return;
+      }
+
+      const myReqId = ++hsReqId;
+      const targetUrl = HS_CONFIG.BASE_URL + encodeURIComponent(code);
+      DOM.hsExternalLink.href = targetUrl;
+      if (!isLive) DOM.btnFetchHs.disabled = true;
+      DOM.hsLookupStatus.textContent = `در حال جستجوی «${code}»...`;
+
+      const endpoints = [
+        HS_CONFIG.PROXY_URL ? (HS_CONFIG.PROXY_URL + encodeURIComponent(code)) : null,
+        targetUrl,
+        ...HS_CONFIG.FALLBACK_PROXIES.map(fn => fn(targetUrl)),
+      ].filter(Boolean);
+
+      let items = [];
+      let fallbackTariff = null;
+      let lastError = null;
+
+      for (const url of endpoints) {
+        try {
+          const res = await fetchWithTimeout(url, CONFIG.API_TIMEOUT);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const rawText = await res.text();
+
+          let parsedJson = null;
+          try {
+            parsedJson = JSON.parse(rawText);
+          } catch (_) {
+            parsedJson = null;
+          }
+
+          if (parsedJson !== null) {
+            items = normalizeHsItems(parsedJson);
+            if (items.length) break;
+          } else {
+            fallbackTariff = extractTariffFromText(rawText);
+            if (fallbackTariff !== null) break;
+          }
+        } catch (err) {
+          lastError = err;
+        }
+      }
+
+      if (myReqId !== hsReqId) return;
+      DOM.btnFetchHs.disabled = false;
+
+      if (items.length) {
+        renderHsResultsList(items, code);
+        DOM.hsLookupStatus.innerHTML = `📋 <strong>${items.length}</strong> مورد یافت شد. روی یکی از موارد لیست زیر کلیک کنید تا درصد تعرفه اعمال شود.`;
+        if (!isLive && items.length === 1 && items[0].rateNum !== null) {
+          const firstBtn = DOM.hsResultsList.querySelector('.hs-result-item');
+          if (firstBtn) firstBtn.click();
+        }
+      } else if (fallbackTariff !== null) {
+        DOM.inpTariff.value = String(fallbackTariff);
+        DOM.resultCard.classList.remove('visible');
+        DOM.hsLookupStatus.innerHTML = `✅ تعرفه کد <strong>${code}</strong> دریافت شد: <strong>${fallbackTariff}٪</strong> (در فیلد حقوق ورودی اعمال شد).`;
+        if (!isLive) showToast(`✅ تعرفه ${fallbackTariff}٪ برای کد ${code} ثبت شد.`);
+      } else {
+        DOM.hsResultsList.classList.remove('visible');
+        DOM.hsResultsList.innerHTML = '';
+        const reason = lastError ? 'محدودیت CORS یا عدم پاسخ مستقیم سرور' : 'نتیجه‌ای در خروجی JSON پیدا نشد';
+        DOM.hsLookupStatus.innerHTML = `⚠️ امکان دریافت مستقیم لیست وجود نداشت (${reason}). روی «باز کردن در نی‌زه» بزنید یا آدرس پروکسی/ورکر را در <code>HS_CONFIG.PROXY_URL</code> قرار دهید.`;
+        if (!isLive) showToast('نتیجه‌ای دریافت نشد؛ لینک مستقیم یا ورود دستی در دسترس است.', 'error', 4200);
+      }
+    }
+
     /* ==========================================================
        §E — CALCULATION ENGINE
        ========================================================== */
+    const BOX042_CATALOG = [
+      { id: 'helal',      type: 'tariff', rate: 0.01,   name: 'هلال احمر',      label: 'هلال احمر (۱٪)',     defaultChecked: true  },
+      { id: 'nahade',     type: 'value',  rate: 0.01,   name: 'نهاده دامی',      label: 'نهاده دامی (۱٪)',     defaultChecked: false },
+      { id: 'tax12',      type: 'value',  rate: 0.012,  name: 'عوارض ۱۲ در ۱۰۰۰', label: 'عوارض ۱۲ در ۱۰۰۰',   defaultChecked: true  },
+      { id: 'waste',      type: 'value',  rate: 0.0005, name: 'پسماند',          label: 'پسماند (۰.۰۵٪)',     defaultChecked: false },
+      { id: 'redmeat',    type: 'weight', rate: 2750,   name: 'گوشت قرمز',      label: 'گوشت قرمز (۲۷۵۰)',   defaultChecked: false },
+      { id: 'poultry',    type: 'weight', rate: 1100,   name: 'گوشت مرغ',      label: 'گوشت مرغ (۱۱۰۰)',   defaultChecked: false },
+      { id: 'gascar',     type: 'value',  rate: 0.10,   name: 'خودرو بنزینی',    label: 'خودرو بنزینی (۱۰٪)', defaultChecked: false },
+      { id: 'passcar',    type: 'value',  rate: 0.05,   name: 'خودرو سواری',     label: 'خودرو سواری (۵٪)',  defaultChecked: false },
+      { id: 'harmful',    type: 'value',  rate: 0.10,   name: 'کالای آسیب‌رسان', label: 'کالای آسیب‌رسان',   defaultChecked: false },
+      { id: 'grain',      type: 'weight', rate: 200,    name: 'غلات/چوب/دانه',  label: 'غلات/چوب (۲۰۰)',    defaultChecked: false },
+      { id: 'tea',        type: 'weight', rate: 300,    name: 'عوارض چای',      label: 'چای (۳۰۰)',         defaultChecked: false },
+      { id: 'cotton',     type: 'weight', rate: 500,    name: 'پنبه/کنجاله',    label: 'پنبه/کنجاله (۵۰۰)',  defaultChecked: false },
+      { id: 'produce',    type: 'weight', rate: 700,    name: 'میوه و سبزیجات',  label: 'میوه/سبزیجات',      defaultChecked: false },
+      { id: 'pesticide',  type: 'weight', rate: 14640,  name: 'سم کشاورزی',     label: 'سم کشاورزی',        defaultChecked: false },
+    ];
+
+    let selectedBox042Ids = BOX042_CATALOG.filter(x => x.defaultChecked).map(x => x.id);
+
+    function renderBox042Dropdown() {
+      const sel = document.getElementById('box042Select');
+      const list = document.getElementById('box042SelectedList');
+      if (!sel || !list) return;
+
+      const available = BOX042_CATALOG.filter(item => !selectedBox042Ids.includes(item.id));
+      sel.innerHTML = '<option value="">-- انتخاب عارضه برای افزودن به باکس ۰۴۲ --</option>';
+      available.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = item.label;
+        sel.appendChild(opt);
+      });
+
+      list.innerHTML = '';
+      selectedBox042Ids.forEach(id => {
+        const item = BOX042_CATALOG.find(x => x.id === id);
+        if (!item) return;
+
+        const tag = document.createElement('span');
+        tag.className = 'box042-tag';
+
+        const txt = document.createElement('span');
+        txt.textContent = item.label;
+
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'box042-tag-remove';
+        rm.title = 'حذف از باکس ۰۴۲';
+        rm.textContent = '×';
+        rm.addEventListener('click', () => {
+          selectedBox042Ids = selectedBox042Ids.filter(x => x !== id);
+          renderBox042Dropdown();
+          DOM.resultCard.classList.remove('visible');
+        });
+
+        tag.appendChild(txt);
+        tag.appendChild(rm);
+        list.appendChild(tag);
+      });
+    }
+
     function calcBox042(weight, totalValue, tariff) {
       let total = 0;
       let html = '';
 
-      DOM.box042Container.querySelectorAll('.box042-item:checked').forEach(cb => {
-        const type = cb.dataset.type;
-        const rate = parseFloat(cb.dataset.rate);
-        const name = cb.dataset.name;
+      selectedBox042Ids.forEach(id => {
+        const item = BOX042_CATALOG.find(x => x.id === id);
+        if (!item) return;
 
         let cost;
-        switch (type) {
-          case 'tariff': cost = Math.round(tariff     * rate); break;
-          case 'value':  cost = Math.round(totalValue * rate); break;
-          case 'weight': cost = Math.round(weight     * rate); break;
+        switch (item.type) {
+          case 'tariff': cost = Math.round(tariff     * item.rate); break;
+          case 'value':  cost = Math.round(totalValue * item.rate); break;
+          case 'weight': cost = Math.round(weight     * item.rate); break;
           default:       cost = 0;
         }
 
         total += cost;
         html += `<div class="box042-chip" data-copy="${fmt(cost)}">
-                   <span>${name}:</span>
+                   <span>${item.name}:</span>
                    <span class="box042-chip-val">${fmt(cost)}</span>
                  </div>`;
       });
@@ -1420,11 +2352,11 @@
 
     function calculate(mode) {
       try {
-        const weight    = parseNum('inpWeight');
-        const amount    = parseNum('inpAmount');
-        const rate      = parseNum('inpRate');
-        const tariffPct = parseFloat(toEnglishDigits(DOM.inpTariff.value)) || 0;
-        const manualIns = parseNum('inpManualInsurance');
+        const weight     = parseNum('inpWeight');
+        const amount     = parseNum('inpAmount');
+        const rate       = parseNum('inpRate');
+        const tariffPct  = parseFloat(toEnglishDigits(DOM.inpTariff.value)) || 0;
+        const manualIns  = parseNum('inpManualInsurance');
         const penalty047 = isPenaltyActive ? parseNum('inpPenalty') : 0;
 
         if (!weight || !amount || !rate) {
@@ -1452,7 +2384,6 @@
         let vat          = 0;
 
         if (mode === 'taavoni') {
-          // حالت تعاونی بدون هلال احمر در باکس ۰۴۹
           vat          = Math.round(cifValue * vatRate);
           box049       = tariff;
           basePayment  = vat + box042.total + tariff + penalty047;
@@ -1555,9 +2486,9 @@
           ${detailItem('غذا و دارو', res.foodDrug)}
           ${hasPenalty
             ? detailItem('باکس ۰۴۷ (جریمه)', res.penalty047, 'detail-item--penalty')
-            : `<div class="detail-item" style="opacity:0;pointer-events:none;" aria-hidden="true"></div>`
+            : `<div class="detail-item detail-item--spacer" style="opacity:0;pointer-events:none;" aria-hidden="true"></div>`
           }
-          <div class="detail-item" style="opacity:0;pointer-events:none;" aria-hidden="true"></div>
+          <div class="detail-item detail-item--spacer" style="opacity:0;pointer-events:none;" aria-hidden="true"></div>
 
           <div class="boxes-row ${!isTaav ? 'boxes-row--single' : ''}">
             <div class="box042">
@@ -1623,16 +2554,15 @@
 
       card.className = `result-card visible ${isTaav ? 'taavoni-mode' : ''}`;
       DOM.resultTitle.innerHTML = `
-        <span class="material-icons-round title-icon" aria-hidden="true">${icon}</span>
+        <span class="title-icon-wrap" aria-hidden="true">
+          <span class="material-icons-round" style="color:${isTaav ? 'var(--success)' : 'var(--primary)'}">${icon}</span>
+        </span>
         نتایج محاسبات
         <span class="mode-badge mode-badge--${mode}">${label}</span>
       `;
       card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    /**
-     * بازمحاسبه هنگام تغییر وضعیت تیک تخفیف ۵۰٪ در تعاونی (بدون هلال احمر در باکس ۰۴۹)
-     */
     function recalcWithDiscount() {
       const container = DOM.resultContent;
       const res = JSON.parse(container.dataset.resultData || '{}');
@@ -1644,11 +2574,8 @@
 
       const penalty047 = res.penalty047 || 0;
       const halfTariff = Math.round(res.tariff / 2);
-
-      // با تیک = نصف حقوق ورودی | بدون تیک = کل حقوق ورودی
-      const box049New = isActive ? halfTariff : res.tariff;
-
-      const vatRate = (CONFIG && CONFIG.RATES && CONFIG.RATES.VAT) ? CONFIG.RATES.VAT : 0.10;
+      const box049New  = isActive ? halfTariff : res.tariff;
+      const vatRate    = (CONFIG && CONFIG.RATES && CONFIG.RATES.VAT) ? CONFIG.RATES.VAT : 0.10;
 
       const vatCurrent = isActive
         ? Math.round((res.cifValue + halfTariff) * vatRate)
@@ -1715,24 +2642,21 @@
     }
 
     /* ==========================================================
-       §G — FORM ACTIONS & THEME & MODAL
+       §G — FORM ACTIONS, THEME, MODAL & SUBTLE DESKTOP 3D TILT
        ========================================================== */
     function resetForm() {
       ['inpWeight', 'inpAmount', 'inpCurrency', 'inpRate', 'inpManualInsurance', 'inpPenalty'].forEach(id => {
         if (DOM[id]) DOM[id].value = '';
       });
-      if (isPenaltyActive) {
-        togglePenaltySection();
-      }
+      if (isPenaltyActive) togglePenaltySection();
       DOM.currencyTriggerText.textContent = '-- انتخاب ارز گمرکی --';
       DOM.currencyOptionsList.querySelectorAll('.custom-select-option').forEach(el => el.classList.remove('selected'));
       DOM.inpTariff.value = '5';
       DOM.chkStandard.checked = true;
       DOM.chkFoodDrug.checked = true;
 
-      DOM.box042Container.querySelectorAll('.box042-item').forEach(cb => {
-        cb.checked = CONFIG.DEFAULT_CHECKED_042.includes(cb.dataset.name);
-      });
+      selectedBox042Ids = BOX042_CATALOG.filter(x => x.defaultChecked).map(x => x.id);
+      renderBox042Dropdown();
 
       DOM.resultCard.classList.remove('visible', 'taavoni-mode');
       DOM.resultContent.innerHTML = '';
@@ -1749,6 +2673,23 @@
     function openModal()  { DOM.aboutModal.classList.add('show'); }
     function closeModal() { DOM.aboutModal.classList.remove('show'); }
 
+    function initDesktopTilt() {
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const reduced  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!canHover || reduced || !DOM.mainInputCard) return;
+
+      const card = DOM.mainInputCard;
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `rotateX(${(-y * 2.2).toFixed(2)}deg) rotateY(${(x * 2.2).toFixed(2)}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    }
+
     /* ==========================================================
        §H — EVENT BINDING
        ========================================================== */
@@ -1760,6 +2701,41 @@
       DOM.btnCalcAzad.addEventListener('click', () => calculate('azad'));
       DOM.btnCalcTaavoni.addEventListener('click', () => calculate('taavoni'));
       DOM.btnTogglePenalty.addEventListener('click', togglePenaltySection);
+      DOM.btnToggleHsPaste.addEventListener('click', () => {
+        DOM.hsPasteBox.classList.toggle('visible');
+      });
+      DOM.btnParseHsJson.addEventListener('click', () => {
+        const raw = (DOM.inpHsJsonPaste.value || '').trim();
+        if (!raw) { showToast('ابتدا JSON را پیست کنید.', 'error'); return; }
+        try {
+          const parsed = JSON.parse(raw);
+          const items = normalizeHsItems(parsed);
+          if (!items.length) { showToast('آیتم معتبری در JSON پیدا نشد.', 'error'); return; }
+          renderHsResultsList(items, toEnglishDigits(DOM.inpHsCode.value || '').trim() || 'JSON');
+          DOM.hsLookupStatus.innerHTML = `📋 <strong>${items.length}</strong> مورد از JSON دستی بارگذاری شد. روی آیتم موردنظر کلیک کنید.`;
+          showToast(`✅ ${items.length} مورد آماده انتخاب شد.`);
+        } catch (err) {
+          showToast('ساختار JSON معتبر نیست.', 'error');
+        }
+      });
+      DOM.btnFetchHs.addEventListener('click', () => fetchHsTariff(false));
+      let hsSearchTimer = null;
+      let hsAbortCtrl = null;
+      DOM.inpHsCode.addEventListener('input', () => {
+        const c = toEnglishDigits(DOM.inpHsCode.value || '').trim();
+        DOM.hsExternalLink.href = HS_CONFIG.BASE_URL + encodeURIComponent(c || '16041400');
+        clearTimeout(hsSearchTimer);
+        if (!c || c.length < 2) {
+          DOM.hsResultsList.classList.remove('visible');
+          DOM.hsResultsList.innerHTML = '';
+          DOM.hsLookupStatus.textContent = 'حداقل ۲ کاراکتر (کد یا نام کالا) تایپ کنید تا نتایج در لحظه نمایش داده شوند.';
+          return;
+        }
+        hsSearchTimer = setTimeout(() => {
+          fetchHsTariff(true);
+        }, 350);
+      });
+      DOM.inpHsCode.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fetchHsTariff(false); } });
 
       DOM.aboutModal.addEventListener('click', e => {
         if (e.target === DOM.aboutModal) closeModal();
@@ -1775,14 +2751,25 @@
 
       DOM.currencyTrigger.addEventListener('click', () => {
         const isOpen = DOM.currencySelectWrapper.classList.toggle('open');
-        if (isOpen) {
-          setTimeout(() => DOM.currencySearchInput.focus(), 50);
-        }
+        if (isOpen) setTimeout(() => DOM.currencySearchInput.focus(), 50);
       });
 
       DOM.currencySearchInput.addEventListener('input', e => {
         filterCurrencies(e.target.value);
       });
+
+      const box042Sel = document.getElementById('box042Select');
+      if (box042Sel) {
+        box042Sel.addEventListener('change', () => {
+          const val = box042Sel.value;
+          if (!val) return;
+          if (!selectedBox042Ids.includes(val)) {
+            selectedBox042Ids.push(val);
+            renderBox042Dropdown();
+            DOM.resultCard.classList.remove('visible');
+          }
+        });
+      }
 
       document.addEventListener('click', e => {
         if (!DOM.currencySelectWrapper.contains(e.target)) {
@@ -1805,7 +2792,9 @@
        ========================================================== */
     function init() {
       cacheDom();
+      renderBox042Dropdown();
       bindEvents();
+      initDesktopTilt();
       document.documentElement.setAttribute('data-theme', 'light');
       loadCurrencies();
     }
@@ -1835,41 +2824,30 @@
       const TIP_FORMULAS = {
         'بهای تمام‌شده هر کیلوگرم خالص':
           '(جمع پرداختی + مالیات ۲٪ + عوارض استاندارد + غذا و دارو) ÷ وزن خالص',
-
         'جمع پرداختی (تعاونی)': () =>
           isDiscountActive()
             ? 'ارزش افزوده جدید + مجموع باکس ۰۴۲ + حقوق ورودی + جریمه ۰۴۷ − باکس ۰۴۹'
             : 'ارزش افزوده + مجموع باکس ۰۴۲ + حقوق ورودی + جریمه ۰۴۷ − باکس ۰۴۹',
-
         'جمع کل پرداختی گمرک':
           'حقوق ورودی + جریمه باکس ۰۴۷ + مجموع باکس ۰۴۲ + ارزش افزوده',
-
         'باکس ۰۴۹': () =>
           isDiscountActive()
             ? 'حقوق ورودی ÷ ۲ — این مبلغ از جمع پرداختی کسر می‌شود'
             : 'کل حقوق ورودی — این مبلغ از جمع پرداختی کسر می‌شود',
-
         'باکس ۰۴۷ (جریمه)':
           'مبلغ جریمه دستی؛ با حقوق ورودی جمع می‌شود اما مشمول مالیات ارزش افزوده نمی‌گردد',
-
         'باکس ۰۴۲':
           'مجموع تمام عوارض فعال‌شده در باکس ۰۴۲',
-
         'تجمیع عوارض باکس ۰۴۲':
           'مجموع تمام عوارض فعال‌شده در باکس ۰۴۲',
-
         'بیمه حمل (دستی)':
           'مبلغ بیمه را به‌صورت دستی وارد کرده‌اید',
-
         'بیمه حمل (خودکار)':
           'ارزش کل × نرخ ارز × ۰.۰۰۵',
-
         'ارزش کل (سیف)':
           '(ارزش کل × نرخ ارز) + بیمه حمل + ۱',
-
         'حقوق ورودی':
           'ارزش سیف × (درصد حقوق ورودی ÷ ۱۰۰)',
-
         'ارزش افزوده (۱۰٪)': () => {
           if (isTaavoniMode()) {
             return isDiscountActive()
@@ -1878,57 +2856,23 @@
           }
           return '(ارزش سیف + حقوق ورودی) × ۱۰٪ (بدون احتساب جریمه ۰۴۷)';
         },
-
-        'مالیات ۲٪ علی‌الحساب':
-          '(ارزش سیف + حقوق ورودی) × ۲٪',
-
-        'عوارض استاندارد':
-          'ارزش سیف × ۰.۰۰۸۷ (۸.۷ در هزار)',
-
-        'غذا و دارو':
-          'ارزش سیف × ۰.۰۰۲ (۲ در هزار)',
-
-        'هلال احمر':
-          'حقوق ورودی × ۱٪',
-
-        'نهاده دامی':
-          'ارزش سیف × ۱٪',
-
-        'عوارض ۱۲ در ۱۰۰۰':
-          'ارزش سیف × ۰.۰۱۲',
-
-        'پسماند':
-          'ارزش سیف × ۰.۰۰۰۵',
-
-        'گوشت قرمز':
-          'وزن خالص × ۲۷۵۰ ریال',
-
-        'گوشت مرغ':
-          'وزن خالص × ۱۱۰۰ ریال',
-
-        'خودرو بنزینی':
-          'ارزش سیف × ۱۰٪',
-
-        'خودرو سواری':
-          'ارزش سیف × ۵٪',
-
-        'کالای آسیب‌رسان':
-          'ارزش سیف × ۱۰٪',
-
-        'غلات/چوب':
-          'وزن خالص × ۲۰۰ ریال',
-
-        'چای':
-          'وزن خالص × ۳۰۰ ریال',
-
-        'پنبه/کنجاله':
-          'وزن خالص × ۵۰۰ ریال',
-
-        'میوه/سبزیجات':
-          'وزن خالص × ۷۰۰ ریال',
-
-        'سم کشاورزی':
-          'وزن خالص × ۱۴۶۴۰ ریال'
+        'مالیات ۲٪ علی‌الحساب': '(ارزش سیف + حقوق ورودی) × ۲٪',
+        'عوارض استاندارد': 'ارزش سیف × ۰.۰۰۸۷ (۸.۷ در هزار)',
+        'غذا و دارو': 'ارزش سیف × ۰.۰۰۲ (۲ در هزار)',
+        'هلال احمر': 'حقوق ورودی × ۱٪',
+        'نهاده دامی': 'ارزش سیف × ۱٪',
+        'عوارض ۱۲ در ۱۰۰۰': 'ارزش سیف × ۰.۰۱۲',
+        'پسماند': 'ارزش سیف × ۰.۰۰۰۵',
+        'گوشت قرمز': 'وزن خالص × ۲۷۵۰ ریال',
+        'گوشت مرغ': 'وزن خالص × ۱۱۰۰ ریال',
+        'خودرو بنزینی': 'ارزش سیف × ۱۰٪',
+        'خودرو سواری': 'ارزش سیف × ۵٪',
+        'کالای آسیب‌رسان': 'ارزش سیف × ۱۰٪',
+        'غلات/چوب': 'وزن خالص × ۲۰۰ ریال',
+        'چای': 'وزن خالص × ۳۰۰ ریال',
+        'پنبه/کنجاله': 'وزن خالص × ۵۰۰ ریال',
+        'میوه/سبزیجات': 'وزن خالص × ۷۰۰ ریال',
+        'سم کشاورزی': 'وزن خالص × ۱۴۶۴۰ ریال'
       };
 
       function resolveFormula(value) {
@@ -1938,77 +2882,46 @@
       function findFormula(text) {
         if (!text) return null;
         text = text.trim();
-
-        if (TIP_FORMULAS[text]) {
-          return resolveFormula(TIP_FORMULAS[text]);
-        }
-
+        if (TIP_FORMULAS[text]) return resolveFormula(TIP_FORMULAS[text]);
         for (const key of Object.keys(TIP_FORMULAS)) {
-          if (text.includes(key)) {
-            return resolveFormula(TIP_FORMULAS[key]);
-          }
+          if (text.includes(key)) return resolveFormula(TIP_FORMULAS[key]);
         }
-
         return null;
       }
 
       function titleFrom(target) {
         const label = target.closest('label');
-        if (label && label.querySelector('#discountCheck')) {
-          return '@DISCOUNT@';
-        }
-
+        if (label && label.querySelector('#discountCheck')) return '@DISCOUNT@';
         const host = target.closest('.chip, .box042-chip, .detail-item, .box042, .total-payment, .result-kpi');
         if (!host) return null;
-
         if (host.classList.contains('chip') || host.classList.contains('box042-chip')) {
-          if (
-            host.parentElement &&
-            host.parentElement.classList.contains('box049-chips') &&
-            host.textContent.includes('حقوق ورودی')
-          ) {
+          if (host.parentElement && host.parentElement.classList.contains('box049-chips') && host.textContent.includes('حقوق ورودی')) {
             return '@BOX049_TARIFF@';
           }
           return host.textContent;
         }
-
         if (host.classList.contains('detail-item')) {
           const t = host.querySelector('.detail-title');
           return t ? t.textContent : null;
         }
-
-        if (host.classList.contains('result-kpi')) {
-          return 'بهای تمام‌شده هر کیلوگرم خالص';
-        }
-
+        if (host.classList.contains('result-kpi')) return 'بهای تمام‌شده هر کیلوگرم خالص';
         if (host.classList.contains('total-payment')) {
           const s = host.querySelector('span');
           return s ? s.textContent : null;
         }
-
         const h = host.querySelector('.box049-header span:first-child, .box042-header span:first-child');
         return h ? h.textContent : null;
       }
 
-      function hideTip() {
-        tip.style.display = 'none';
-      }
+      function hideTip() { tip.style.display = 'none'; }
 
       document.addEventListener('mousemove', function (e) {
-        if (!e.target || !e.target.closest) {
-          hideTip();
-          return;
-        }
-
+        if (!e.target || !e.target.closest) { hideTip(); return; }
         const inside = e.target.closest('#resultContent');
-        if (!inside) {
-          hideTip();
-          return;
-        }
+        if (!inside) { hideTip(); return; }
 
         const raw = titleFrom(e.target);
         let text = null;
-
         if (raw === '@DISCOUNT@') {
           text = isDiscountActive()
             ? 'تیک فعال است: در باکس ۰۴۹ نصف حقوق ورودی کسر شده و مالیات ارزش افزوده از (ارزش سیف + نصف حقوق ورودی) محاسبه می‌شود'
@@ -2021,28 +2934,16 @@
           text = findFormula(raw);
         }
 
-        if (!text) {
-          hideTip();
-          return;
-        }
-
+        if (!text) { hideTip(); return; }
         tip.textContent = '💡 ' + text;
         tip.style.display = 'block';
 
         const pad = 14;
         let x = e.clientX + pad;
         let y = e.clientY + pad;
-
         const r = tip.getBoundingClientRect();
-
-        if (x + r.width > window.innerWidth - 6) {
-          x = e.clientX - r.width - pad;
-        }
-
-        if (y + r.height > window.innerHeight - 6) {
-          y = e.clientY - r.height - pad;
-        }
-
+        if (x + r.width > window.innerWidth - 6) x = e.clientX - r.width - pad;
+        if (y + r.height > window.innerHeight - 6) y = e.clientY - r.height - pad;
         tip.style.left = x + 'px';
         tip.style.top  = y + 'px';
       });
